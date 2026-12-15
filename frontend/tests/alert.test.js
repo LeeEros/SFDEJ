@@ -36,6 +36,13 @@ test("error alerts use assertive alert semantics", () => {
   assert.match(renderAlert("error"), /role="alert"/);
 });
 
+test("error icon inherits its variant color instead of hard-coding red", () => {
+  const markup = renderAlert("error");
+
+  assert.match(markup, /text-error-500/);
+  assert.doesNotMatch(markup, /fill="#F04438"/);
+});
+
 test("non-error alerts use polite status semantics", () => {
   for (const variant of ["success", "warning", "info"]) {
     assert.match(renderAlert(variant), /role="status"/);
